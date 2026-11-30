@@ -6,6 +6,7 @@ from aiogram.filters import Command, or_f, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import ReplyKeyboardRemove
 
+from filters.private_message import PrivateMessageFilter
 from keyboards.inline import getPhoneMarkup
 from loader import dp
 from states import RegisterStatesGroup
@@ -21,13 +22,13 @@ PHONE_REGEX = (
 
 
 # Start command
-@dp.message(or_f(F.text == "hello", Command("hello", "hi")))
+@dp.message(PrivateMessageFilter(), or_f(F.text == "hello", Command("hello", "hi")))
 async def hello_handler(message: types.Message):
     await message.answer("Hello!")
 
 
 # Registration start
-@dp.message(Command("register"))
+@dp.message(PrivateMessageFilter(), Command("register"))
 async def register_handler(message: types.Message, state: FSMContext):
     await state.clear()
 
